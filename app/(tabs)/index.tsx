@@ -1,35 +1,33 @@
-import useTheme from "@/hooks/useTheme";
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { createHomeStyles } from "@/assets/images/styles/home.styles";
+import useTheme, { type ColorScheme } from "@/hooks/useTheme";
+import { StyleSheet, Text, TouchableOpacity, View , StatusBar} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { LinearGradient } from "expo-linear-gradient";
+import Header from "@/components/Header";
+
 
 export default function Index() {
-  const {toggleDarkMode} = useTheme();
+  const {toggleDarkMode ,colors} = useTheme();
 
-  
+const homeStyles = createHomeStyles(colors);
   
 
   return (
-    <View
-      style={styles.container}
+    <LinearGradient colors = {colors.gradients.background} style={homeStyles.container}>
+
+      <StatusBar barStyle={colors.statusBarStyle} />
+
+    <Header/>
+    <SafeAreaView
+      style={homeStyles.container}
     >
-      <Text style={styles.content}>Edit app/index.tsx to edit this screen12.</Text>
       <Text>hi</Text>
       <TouchableOpacity onPress={toggleDarkMode}>
         <Text>toggle the mode</Text>
       </TouchableOpacity>
       
-    </View>
+    </SafeAreaView>
+    </LinearGradient>
   );
 } 
-const styles = StyleSheet.create({
-    container: {
-        flex: 1, //web row
-        
-        justifyContent: "center",
-        alignItems: "center",
-       
-        gap:20,
-    },
-    content:{
-     fontSize:22,
-    }
-})
+
